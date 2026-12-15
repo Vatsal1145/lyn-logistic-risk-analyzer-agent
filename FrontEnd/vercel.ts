@@ -6,11 +6,11 @@ export const config: VercelConfig = {
   outputDirectory: 'dist',
 };
 
-// Serve the static frontend while the Render service is being set up.
-if (process.env.LEAN_FRONTEND_ONLY !== '1') {
-  const backend = process.env.RENDER_API_ORIGIN?.replace(/\/$/, '');
-  if (!backend || !/^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(backend)) {
-    throw new Error('Set RENDER_API_ORIGIN to the Render backend HTTPS URL.');
+// Serve the static frontend until a Render backend is configured.
+const backend = process.env.RENDER_API_ORIGIN?.trim().replace(/\/$/, '');
+if (backend && process.env.LEAN_FRONTEND_ONLY !== '1') {
+  if (!/^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(backend)) {
+    throw new Error('RENDER_API_ORIGIN must be the Render backend HTTPS URL.');
   }
 
   const options = {
